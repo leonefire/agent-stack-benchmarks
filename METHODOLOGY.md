@@ -40,24 +40,25 @@ An `HTTP 200` status from a scraping proxy frequently wraps a Cloudflare Turnsti
 
 ### Cost Accounting Formulas
 
-Credits are converted to USD at a paid price, never at `$0.00` free-tier credits. The run `layer2-2026-12` did not use one price rule for every vendor. An earlier version of this file said "entry-level self-serve paid plan", which was wrong for Firecrawl, ZenRows and ScrapingBee. Prices used:
+One price rule for every vendor: 100,000 pages a month, monthly billing, the cheapest plan or credit pack that covers them. A monthly plan counts in full, also the unused part. One-time packs and metered use count by use. The credits, tokens or requests per page were measured in the run. Prices read on 2026-12-24:
 
-| Vendor | Price used |
-|---|---|
-| Firecrawl | Standard plan, $83 a month with yearly billing, 100,000 credits |
-| ZenRows | $69 a month with monthly billing, 250,000 credits. Noted as Developer; the vendor page of 2026-11-27 calls it Launch |
-| ScrapingBee | Freelance plan, $49 a month with monthly billing, 250,000 credits |
-| Apify | No plan price used. The cost is the usage Apify reported for our Free plan account |
-| Bright Data | Pay as you go, $1.50 per 1,000 requests, no monthly fee |
-| Jina Reader | Plan not recorded. Calculated at $0.05 per 1M tokens |
-| Crawl4AI | No plan. Our cost model: server at $24 a month and proxy traffic at $4 per GB |
+| Vendor | Tier 1 plan | Tier 2 plan | Price list |
+|---|---|---|---|
+| Firecrawl | Standard, $99 a month | Standard, $99 a month | https://www.firecrawl.dev/pricing |
+| ZenRows | Launch 500K, $99 a month | Growth 3M, $399 a month | https://www.zenrows.com/pricing |
+| ScrapingBee | Startup, $99 a month | Business, $249 a month | https://www.scrapingbee.com/pricing/ |
+| Bright Data | Pay as you go, $150 a month | Pay as you go, $129 a month | https://brightdata.com/pricing/web-unlocker |
+| Jina Reader | 1B token pack, $68 a month | Not tested or not finished | https://jina.ai/api-dashboard/pricing/ |
+| Apify | Starter, $510 a month | Not tested or not finished | https://apify.com/pricing |
+| Crawl4AI | Own server, $250 a month | Not tested or not finished | own model |
 
-On the Firecrawl Hobby plan ($19 a month, 15,000 credits, checked 2026-12-24) the price is about $1.27 per 1,000 pages.
+Jina Reader: packs are bought once and the balance is not reset each month, so we count the tokens used. 100,000 pages need 1.36 packs. Jina does not say if tokens expire. If you count two full packs a month ($100), Jina has no clear lead over Firecrawl in Tier 1.
 
+Until 2026-12-24 the run `layer2-2026-12` was published with prices that did not follow one rule (for example Firecrawl at $83 a month with yearly billing). The `cost_usd` values in the raw run files still use those prices, because raw files are not edited.
 
-$$\text{Nominal \$/1k} = \frac{\text{Total Cost USD}}{\text{URLs Completed}} \times 1000$$
+$$\text{Nominal \$/1k} = \frac{\text{Monthly Bill USD at 100,000 pages}}{100{,}000} \times 1000$$
 
-$$\text{Effective \$/1k Valid} = \frac{\text{Total Cost USD}}{\text{VALID Pages}} \times 1000$$
+$$\text{Effective \$/1k Valid} = \frac{\text{Nominal \$/1k}}{\text{Valid Rate}}$$
 
 $$\text{Hidden Tax Multiplier} = \frac{\text{Effective \$/1k Valid}}{\text{Nominal \$/1k}}$$
 

@@ -40,7 +40,20 @@ An `HTTP 200` status from a scraping proxy frequently wraps a Cloudflare Turnsti
 
 ### Cost Accounting Formulas
 
-Credits are converted to USD using each vendor's **entry-level self-serve paid plan** (never `$0.00` free-tier credits):
+Credits are converted to USD at a paid price, never at `$0.00` free-tier credits. The run `layer2-2026-12` did not use one price rule for every vendor. An earlier version of this file said "entry-level self-serve paid plan", which was wrong for Firecrawl, ZenRows and ScrapingBee. Prices used:
+
+| Vendor | Price used |
+|---|---|
+| Firecrawl | Standard plan, $83 a month with yearly billing, 100,000 credits |
+| ZenRows | $69 a month with monthly billing, 250,000 credits. Noted as Developer; the vendor page of 2026-11-27 calls it Launch |
+| ScrapingBee | Freelance plan, $49 a month with monthly billing, 250,000 credits |
+| Apify | No plan price used. The cost is the usage Apify reported for our Free plan account |
+| Bright Data | Pay as you go, $1.50 per 1,000 requests, no monthly fee |
+| Jina Reader | Plan not recorded. Calculated at $0.05 per 1M tokens |
+| Crawl4AI | No plan. Our cost model: server at $24 a month and proxy traffic at $4 per GB |
+
+On the Firecrawl Hobby plan ($19 a month, 15,000 credits, checked 2026-12-24) the price is about $1.27 per 1,000 pages.
+
 
 $$\text{Nominal \$/1k} = \frac{\text{Total Cost USD}}{\text{URLs Completed}} \times 1000$$
 

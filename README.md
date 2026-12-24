@@ -48,4 +48,4 @@ bash -n repro/layer2-2026-12/curl_repro.sh
 
 ## License
 
-Code and harness released under the [MIT License](LICENSE). Benchmark summaries are published under CC BY 4.0 with attribution to [AgentMark (agentmark.tech)](https://agentmark.tech/).
+Code, harness and benchmark summaries are released under the [MIT License](LICENSE).
